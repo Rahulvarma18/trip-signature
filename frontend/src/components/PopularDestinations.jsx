@@ -1,12 +1,11 @@
 import { useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, ChevronRight, Star } from 'lucide-react'
+import { ArrowUpRight, ChevronRight } from 'lucide-react'
 
 const DESTINATIONS = [
     {
         name: 'Kedarnath',
         country: 'Uttarakhand, India',
-        rating: 4.9,
         description: 'One of the twelve Jyotirlingas, set against the snow-capped Kedarnath range.',
         image: '/kedar.png',
         link: '/category/pilgrimage/kedarnath',
@@ -14,7 +13,6 @@ const DESTINATIONS = [
     {
         name: 'Maldives',
         country: 'South Asia',
-        rating: 4.8,
         description: 'Crystal-clear lagoons and overwater bungalows in the heart of the Indian Ocean.',
         image: '/maldives.png',
         link: '/category/beach',
@@ -22,7 +20,6 @@ const DESTINATIONS = [
     {
         name: 'Bali',
         country: 'Indonesia',
-        rating: 4.8,
         description: 'Lush terraced rice fields, sacred temples, and a rich spiritual culture.',
         image: '/bali.png',
         link: '/category/honeymoon',
@@ -30,7 +27,6 @@ const DESTINATIONS = [
     {
         name: 'Kashi Varanasi',
         country: 'Uttar Pradesh, India',
-        rating: 4.9,
         description: 'Sunrise boat rides on the Ganga and the grand evening Ganga Aarti.',
         image: '/images/destinations/kashi-varanasi/1.png',
         link: '/category/pilgrimage/kashi-varanasi',
@@ -38,7 +34,6 @@ const DESTINATIONS = [
     {
         name: 'Char Dham',
         country: 'Uttarakhand, India',
-        rating: 4.9,
         description: 'The complete pilgrimage covering all four sacred Himalayan shrines.',
         image: '/images/destinations/char-dham-yatra/1.png',
         link: '/category/pilgrimage/char-dham-yatra',
@@ -46,7 +41,6 @@ const DESTINATIONS = [
     {
         name: 'Himachal',
         country: 'India',
-        rating: 4.9,
         description: 'Himalayan valleys, serene lakes, and adventure activities.',
         image: '/images/destinations/himachal/1.png',
         link: '/category/honeymoon/himachal',
@@ -136,14 +130,10 @@ export default function PopularDestinations() {
 
                             {/* Bottom content */}
                             <div className="absolute bottom-0 left-0 right-0 p-6 transition-transform duration-300 group-hover:-translate-y-1">
-                                {/* Country tag + rating */}
+                                {/* Country tag */}
                                 <div className="flex items-center gap-2 mb-2.5">
                                     <span className="bg-black/40 backdrop-blur-md text-[#FFFFFF] text-[11px] font-medium px-3 py-1 rounded-full border border-white/20 shadow-sm">
                                         {dest.country}
-                                    </span>
-                                    <span className="flex items-center gap-1 text-white text-[12px] font-medium bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
-                                        <Star size={11} className="fill-[#D4AF37] stroke-[#D4AF37]" />
-                                        {dest.rating}
                                     </span>
                                 </div>
 

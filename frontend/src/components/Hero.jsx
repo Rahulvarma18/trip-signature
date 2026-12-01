@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Star } from 'lucide-react'
 import { Link } from "react-router-dom";
 
 const slides = [
   {
     tag: "amazing tour",
     destination: "Maldives",
-    reviews: 639,
-    rating: 4.8,
     image: "/maldives.png",
     position: "bg-center",
     link: "/category/luxury/maldives-luxury-retreat",
@@ -15,8 +12,6 @@ const slides = [
   {
     tag: "sacred journey",
     destination: "Kedarnath",
-    reviews: 784,
-    rating: 4.9,
     image: "/kedar.png",
     position: "bg-center",
     link: "/category/pilgrimage/kedarnath",
@@ -24,8 +19,6 @@ const slides = [
   {
     tag: "island paradise",
     destination: "Bali",
-    reviews: 921,
-    rating: 4.8,
     image: "/bali.png",
     position: "bg-center",
     link: "/category/honeymoon/bali",
@@ -33,8 +26,6 @@ const slides = [
   {
     tag: "divine pilgrimage",
     destination: "Tirupati",
-    reviews: 1043,
-    rating: 4.9,
     image: "/tirupati.png",
     position: "bg-center",
     link: "/category/pilgrimage/tirupati",
@@ -81,34 +72,10 @@ export default function Hero() {
           {slide.destination}
         </h1>
 
-        {/* Rating */}
-        <div
-          key={`rating-${current}`}
-          className="flex items-center gap-2 mt-4 mb-8 animate-hero-title"
-          style={{ animationDelay: '150ms' }}
-        >
-          <span className="text-white/80 text-sm">{slide.reviews} reviews</span>
-          <span className="text-white/40">|</span>
-          {/* <div className="flex items-center gap-0.5">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                size={14}
-                className={
-                  star <= Math.round(slide.rating)
-                    ? 'fill-amber-400 stroke-amber-400'
-                    : 'stroke-white/40 fill-transparent'
-                }
-              />
-            ))}
-          </div> */}
-          <span className="text-white/80 text-sm font-medium">{slide.rating}/5</span>
-        </div>
-
         {/* CTA */}
         <Link
           to={slide.link}
-          className="inline-flex items-center gap-3 border border-white/70 text-white px-10 py-4 text-sm font-medium tracking-widest uppercase hover:bg-white hover:text-ink transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-2xl"
+          className="mt-10 inline-flex items-center gap-3 border border-white/70 text-white px-10 py-4 text-sm font-medium tracking-widest uppercase hover:bg-white hover:text-ink transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-2xl"
         >
           Take Me There
           <span>→</span>

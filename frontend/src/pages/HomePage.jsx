@@ -5,7 +5,6 @@ import PopularDestinations from '../components/PopularDestinations'
 import WhyUs from '../components/WhyUs'
 import InquirySection from '../components/InquirySection'
 // import Journal from '../components/Journal'
-import Testimonials from '../components/Testimonials'
 import CategoryCarousel from '../components/CategoryCarousel'
 
 export default function HomePage({
@@ -31,7 +30,6 @@ export default function HomePage({
             <WhyUs />
             <InquirySection presetDestination={presetDestination} />
             {/* <Journal /> */}
-            <Testimonials />
         </div>
     )
 }

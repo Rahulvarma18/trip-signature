@@ -22,9 +22,7 @@ import {
     getGallery,
     getItinerary,
     getInclusions,
-    getExclusions,
-    getReviews,
-    averageRating
+    getExclusions
 } from '../data/detailcontent'
 import DestinationCard from '../components/DestinationCard'
 import ReviewForm from '../components/ReviewForm'
@@ -41,7 +39,6 @@ export default function DestinationPage({ onEnquire, user, token, onRequireAuth 
     const itinerary = useMemo(() => (item ? getItinerary(item) : []), [item])
     const inclusions = useMemo(() => (category ? getInclusions(category.key, item?.slug) : []), [category, item])
     const exclusions = useMemo(() => (category ? getExclusions(category.key, item?.slug) : []), [category, item])
-    const demoReviews = useMemo(() => (item ? getReviews(item) : []), [item])
 
     const [activeImage, setActiveImage] = useState(0)
 
@@ -61,7 +58,7 @@ export default function DestinationPage({ onEnquire, user, token, onRequireAuth 
             setRealReviews(res.data.reviews)
             setReviewStats(res.data.stats)
         } catch {
-            // Non-fatal — the page still works with the seeded demo reviews below.
+            // Non-fatal — the page still works without reviews.
         } finally {
             setReviewsLoading(false)
         }
@@ -73,12 +70,11 @@ export default function DestinationPage({ onEnquire, user, token, onRequireAuth 
 
     const myReview = user ? realReviews.find((r) => String(r.user) === String(user._id)) : null
 
-    // Real reviews take over once at least one exists; otherwise show the
-    // seeded demo reviews so a fresh destination page doesn't look empty.
-    const usingRealReviews = reviewStats.count > 0
-    const displayedReviews = usingRealReviews ? realReviews : demoReviews
-    const reviewAvg = usingRealReviews ? reviewStats.average : averageRating(demoReviews, item?.rating || 0)
-    const reviewCount = usingRealReviews ? reviewStats.count : demoReviews.length
+    // Only real, user-submitted reviews are shown (no seeded/demo reviews).
+    const displayedReviews = realReviews
+    const hasReviews = reviewStats.count > 0
+    const reviewAvg = reviewStats.average
+    const reviewCount = reviewStats.count
 
     const handleSubmitReview = async ({ rating, comment }) => {
         const res = await reviewApi.create(item.slug, { rating, comment }, token)
@@ -182,10 +178,12 @@ export default function DestinationPage({ onEnquire, user, token, onRequireAuth 
                                     {item.name}
                                 </h1>
                                 <div className="flex items-center flex-wrap gap-4 mt-3 text-sm text-ink-soft">
-                                    <span className="flex items-center gap-1.5">
-                                        <Star size={14} className="fill-[#4E3924] stroke-[#4E3924]" />
-                                        <b className="text-[#040809]">{reviewAvg}</b> ({reviewCount} reviews)
-                                    </span>
+                                    {hasReviews && (
+                                        <span className="flex items-center gap-1.5">
+                                            <Star size={14} className="fill-[#4E3924] stroke-[#4E3924]" />
+                                            <b className="text-[#040809]">{reviewAvg}</b> ({reviewCount} reviews)
+                                        </span>
+                                    )}
                                     <span className="flex items-center gap-1.5">
                                         <Clock size={14} /> {item.duration}
                                     </span>
@@ -313,11 +311,13 @@ export default function DestinationPage({ onEnquire, user, token, onRequireAuth 
                         <section className="mt-10">
                             <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
                                 <h2 className="font-display text-2xl font-semibold">Traveller Reviews</h2>
-                                <span className="flex items-center gap-1.5 text-sm">
-                                    <Star size={16} className="fill-[#4E3924] stroke-[#4E3924]" />
-                                    <b>{reviewAvg}</b>
-                                    <span className="text-ink-soft">/ 5</span>
-                                </span>
+                                {hasReviews && (
+                                    <span className="flex items-center gap-1.5 text-sm">
+                                        <Star size={16} className="fill-[#4E3924] stroke-[#4E3924]" />
+                                        <b>{reviewAvg}</b>
+                                        <span className="text-ink-soft">/ 5</span>
+                                    </span>
+                                )}
                             </div>
 
                             {/* Write / edit / delete your own review */}
@@ -396,6 +396,8 @@ export default function DestinationPage({ onEnquire, user, token, onRequireAuth 
                                 <div className="flex items-center gap-2 text-ink-soft text-sm py-6">
                                     <Loader2 size={15} className="animate-spin" /> Loading reviews…
                                 </div>
+                            ) : displayedReviews.length === 0 ? (
+                                <p className="text-sm text-ink-soft py-2">No reviews yet. Be the first to share your experience.</p>
                             ) : (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                     {displayedReviews.map((r) => (

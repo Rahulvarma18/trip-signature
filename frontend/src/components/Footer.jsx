@@ -39,8 +39,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-[13.5px] leading-relaxed text-white/60 max-w-xs">
-              A curated travel discovery platform for pilgrimage, honeymoon and trekking
-              journeys. Pack a bag. The world is vast.
+              Complete your travel with full satisfaction
             </p>
           </div>
 
@@ -119,7 +118,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-5 flex flex-wrap justify-between gap-2.5 text-[12.5px] text-white/40">
-          <span>&copy; {new Date().getFullYear()} TripSignature Exploration. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Trip Signature. All rights reserved.</span>
           <div className="flex gap-5">
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
             <Link to="/terms" className="hover:text-white transition-colors">Terms</Link>
